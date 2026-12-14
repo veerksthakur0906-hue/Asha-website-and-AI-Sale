@@ -75,6 +75,22 @@
         .btn-close { background: #333; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
         .word-counter { font-size: 0.8rem; color: #94a3b8; text-align: right; margin-top: -10px; margin-bottom: 15px; }
 
+        /* Site search */
+        .search-wrap { max-width: 1200px; margin: 18px auto 0; padding: 0 14px; }
+        .search-box { display: flex; align-items: center; background: #0f0f0f; border: 2px solid #ff6600; border-radius: 30px; box-shadow: 0 0 15px rgba(255,102,0,0.35); padding: 0 12px 0 16px; transition: box-shadow .2s; }
+        .search-box:focus-within { box-shadow: 0 0 22px rgba(255,102,0,0.75); }
+        .search-icon { font-size: 1.1rem; margin-right: 8px; }
+        .search-box input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #f8fafc; font-size: 16px; padding: 13px 4px; -webkit-appearance: none; appearance: none; }
+        .search-box input::placeholder { color: #64748b; }
+        .search-box input::-webkit-search-cancel-button { display: none; }
+        #searchClear { display: none; background: #222; color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 0.9rem; }
+        .search-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .search-chips button { background: #111; color: #38bdf8; border: 1px solid #1e293b; border-radius: 20px; padding: 6px 13px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+        .search-chips button:hover { border-color: #ff6600; color: #ff8533; }
+        #searchInfo { color: #94a3b8; font-size: 0.9rem; margin-top: 10px; min-height: 1.2em; }
+        #noResults { display: none; text-align: center; color: #94a3b8; padding: 30px 10px; font-size: 1rem; }
+        .store-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; color: #38bdf8; border: 1px solid #1e293b; border-radius: 12px; padding: 2px 9px; margin-bottom: 8px; }
+
         footer { text-align: center; background-color: #080808; border-top: 2px solid #ff6600; color: #64748b; padding: 24px 14px; margin-top: 30px; font-size: 0.85rem; }
         .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; }
         .footer-links a { color: #94a3b8; text-decoration: none; }
@@ -116,8 +132,25 @@
         <a href="https://youtube.com/@neonveerofficial" target="_blank" rel="noopener noreferrer" class="yt-btn">▶ Subscribe to Neon Veer Official</a>
     </header>
 
+    <div class="search-wrap">
+        <div class="search-box" role="search">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="siteSearch" placeholder="Search AI, games, templates, bots... (Mobile &amp; PC Store)" autocomplete="off" enterkeyhint="search" aria-label="Search all products">
+            <button type="button" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+        <div class="search-chips" id="searchChips">
+            <button type="button" data-q="AI">🤖 AI</button>
+            <button type="button" data-q="Game">🎮 Games</button>
+            <button type="button" data-q="Python">🐍 Python</button>
+            <button type="button" data-q="Website">🌐 Website</button>
+            <button type="button" data-q="Free">🆓 Free</button>
+            <button type="button" data-q="Offer">🎁 Offer</button>
+        </div>
+        <div id="searchInfo" aria-live="polite"></div>
+    </div>
+
     <div class="container">
-        <div class="grid">
+        <div class="grid" id="mainGrid">
 
             <div class="card">
                 <div class="card-img">✨</div>
@@ -128,10 +161,10 @@
                     </div>
                     <div>
                         <div class="price-row">
-                            <span class="price">₹200</span>
-                            <span class="tag">Source Code</span>
+                            <span class="price"><s style="color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;">₹200</s> ₹20</span>
+                            <span class="tag">🔥 90% OFF | Source Code</span>
                         </div>
-                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Neon%20Custom%20Text%20Generator%20for%20%E2%82%B9200" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
+                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Neon%20Custom%20Text%20Generator%20for%20%E2%82%B920%20(90%25%20OFF)" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -145,10 +178,10 @@
                     </div>
                     <div>
                         <div class="price-row">
-                            <span class="price">₹100</span>
-                            <span class="tag">Script Package</span>
+                            <span class="price"><s style="color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;">₹100</s> ₹10</span>
+                            <span class="tag">🔥 90% OFF | Script Package</span>
                         </div>
-                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20AI%20Prompt%20Generator%20for%20%E2%82%B9100" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
+                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20AI%20Prompt%20Generator%20for%20%E2%82%B910%20(90%25%20OFF)" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -179,10 +212,10 @@
                     </div>
                     <div>
                         <div class="price-row">
-                            <span class="price">₹100</span>
-                            <span class="tag">Source Code</span>
+                            <span class="price"><s style="color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;">₹100</s> ₹10</span>
+                            <span class="tag">🔥 90% OFF | Source Code</span>
                         </div>
-                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20AI%20Teacher%20Pro%20for%20%E2%82%B9100" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
+                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20AI%20Teacher%20Pro%20for%20%E2%82%B910%20(90%25%20OFF)" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -196,10 +229,10 @@
                     </div>
                     <div>
                         <div class="price-row">
-                            <span class="price">₹200</span>
-                            <span class="tag">Setup Bundle</span>
+                            <span class="price"><s style="color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;">₹200</s> ₹20</span>
+                            <span class="tag">🔥 90% OFF | Setup Bundle</span>
                         </div>
-                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Custom%20Local%20AI%20Model%20Pack%20for%20%E2%82%B9200" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
+                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Custom%20Local%20AI%20Model%20Pack%20for%20%E2%82%B920%20(90%25%20OFF)" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -213,10 +246,10 @@
                     </div>
                     <div>
                         <div class="price-row">
-                            <span class="price">₹250</span>
-                            <span class="tag">HTML/CSS Package</span>
+                            <span class="price"><s style="color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;">₹250</s> ₹25</span>
+                            <span class="tag">🔥 90% OFF | HTML/CSS Package</span>
                         </div>
-                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Luxury%20Jewellery%20Web%20Template%20for%20%E2%82%B9250" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
+                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Luxury%20Jewellery%20Web%20Template%20for%20%E2%82%B925%20(90%25%20OFF)" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -230,15 +263,18 @@
                     </div>
                     <div>
                         <div class="price-row">
-                            <span class="price">₹250</span>
-                            <span class="tag">Full Zip Package</span>
+                            <span class="price"><s style="color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;">₹250</s> ₹25</span>
+                            <span class="tag">🔥 90% OFF | Full Zip Package</span>
                         </div>
-                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Dental%20Clinic%20Website%20Template%20for%20%E2%82%B9250" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
+                        <a href="https://wa.me/916268193004?text=I%20want%20to%20buy%20Dental%20Clinic%20Website%20Template%20for%20%E2%82%B925%20(90%25%20OFF)" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">Buy on WhatsApp</a>
                     </div>
                 </div>
             </div>
 
         </div>
+
+        <div class="grid" id="searchResults" style="display:none;"></div>
+        <div id="noResults">😕 No products found. Try another word like <b>AI</b>, <b>game</b> or <b>website</b>.</div>
     </div>
 
     <div id="customModal">
@@ -331,6 +367,75 @@
         document.getElementById('customModal').addEventListener('click', function(ev) {
             if (ev.target === this) closeModal();
         });
+    </script>
+    <script>
+        // Site-wide product search (Mobile Store + PC Store)
+        (function () {
+          var DATA = [{"e":"✨","t":"Neon Custom Text Generator","d":"Advanced source code &amp; styles to generate custom glowing neon text designs instantly for branding and web projects.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹200<\/s> ₹20","g":"🔥 90% OFF | Source Code","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Neon%20Custom%20Text%20Generator%20for%20%E2%82%B920%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc","mobile"],"k":"neon custom text generator advanced source code & styles to generate custom glowing neon text designs instantly for branding and web projects. 🔥 90% off | source code ₹200 ₹20 website web template templates html sale discount pc computer windows desktop mobile phone android"},{"e":"🤖","t":"AI Prompt Generator","d":"Professional tool script designed to instantly generate high-end, detailed AI image and text prompts from basic keywords.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹100<\/s> ₹10","g":"🔥 90% OFF | Script Package","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20AI%20Prompt%20Generator%20for%20%E2%82%B910%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc","mobile"],"k":"ai prompt generator professional tool script designed to instantly generate high-end, detailed ai image and text prompts from basic keywords. 🔥 90% off | script package ₹100 ₹10 artificial intelligence sale discount pc computer windows desktop mobile phone android"},{"e":"🎮","t":"Neon Arcade Runner","d":"Exciting arcade runner game source code with smooth jump mechanics, neon visuals, and high score tracking.","p":"Free","g":"Game Source","l":"https://wa.me/916268193004?text=I%20want%20to%20get%20Neon%20Arcade%20Runner%20game","b":"Get on WhatsApp","s":["pc","mobile"],"k":"neon arcade runner exciting arcade runner game source code with smooth jump mechanics, neon visuals, and high score tracking. game source free game games gaming play free pc computer windows desktop mobile phone android"},{"e":"📚","t":"AI Teacher Pro","d":"Interactive AI school teacher with voice support, multi-language study help, and coding assistance.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹100<\/s> ₹10","g":"🔥 90% OFF | Source Code","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20AI%20Teacher%20Pro%20for%20%E2%82%B910%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc","mobile"],"k":"ai teacher pro interactive ai school teacher with voice support, multi-language study help, and coding assistance. 🔥 90% off | source code ₹100 ₹10 artificial intelligence sale discount pc computer windows desktop mobile phone android"},{"e":"✋","t":"PC Hand Gesture Control","d":"Control Windows PC mouse, volume, scrolling, and take screenshots using right hand gestures via webcam.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹100<\/s> ₹10","g":"🔥 90% OFF | Python Script","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20PC%20Hand%20Gesture%20Control%20for%20%E2%82%B910%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"pc hand gesture control control windows pc mouse, volume, scrolling, and take screenshots using right hand gestures via webcam. 🔥 90% off | python script ₹100 ₹10 sale discount pc computer windows desktop"},{"e":"💻","t":"Friday AI Developer Bot","d":"Smart AI coding assistant script built for automating development tasks and quick code generation.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹150<\/s> ₹15","g":"🔥 90% OFF | Advanced Script","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Friday%20AI%20Developer%20Bot%20for%20%E2%82%B915%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"friday ai developer bot smart ai coding assistant script built for automating development tasks and quick code generation. 🔥 90% off | advanced script ₹150 ₹15 artificial intelligence sale discount pc computer windows desktop"},{"e":"🤖","t":"Voice Assistant Desktop Bot","d":"Advanced Python voice assistant with speech recognition, Gemini AI integration, and Windows system controls.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹100<\/s> ₹10","g":"🔥 90% OFF | Python Code","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Voice%20Assistant%20Desktop%20Bot%20for%20%E2%82%B910%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"voice assistant desktop bot advanced python voice assistant with speech recognition, gemini ai integration, and windows system controls. 🔥 90% off | python code ₹100 ₹10 artificial intelligence sale discount pc computer windows desktop"},{"e":"🧠","t":"Custom Local AI Model Pack","d":"Standalone local AI setup package configured for fast offline response generation and smart automation.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹200<\/s> ₹20","g":"🔥 90% OFF | Setup Bundle","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Custom%20Local%20AI%20Model%20Pack%20for%20%E2%82%B920%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc","mobile"],"k":"custom local ai model pack standalone local ai setup package configured for fast offline response generation and smart automation. 🔥 90% off | setup bundle ₹200 ₹20 artificial intelligence sale discount pc computer windows desktop mobile phone android"},{"e":"💍","t":"Luxury Jewellery Web Template","d":"Stunning royal e-commerce &amp; showcase template designed specifically for high-end jewellery stores.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹250<\/s> ₹25","g":"🔥 90% OFF | HTML/CSS Package","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Luxury%20Jewellery%20Web%20Template%20for%20%E2%82%B925%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc","mobile"],"k":"luxury jewellery web template stunning royal e-commerce & showcase template designed specifically for high-end jewellery stores. 🔥 90% off | html/css package ₹250 ₹25 website web template templates html sale discount pc computer windows desktop mobile phone android"},{"e":"🦷","t":"Dental Clinic Website Template","d":"Fully responsive professional dental clinic template featuring appointment booking and treatment pages.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹250<\/s> ₹25","g":"🔥 90% OFF | Full Zip Package","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Dental%20Clinic%20Website%20Template%20for%20%E2%82%B925%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc","mobile"],"k":"dental clinic website template fully responsive professional dental clinic template featuring appointment booking and treatment pages. 🔥 90% off | full zip package ₹250 ₹25 website web template templates html sale discount pc computer windows desktop mobile phone android"},{"e":"🚀","t":"Cockpit Neon Space Shooter","d":"First-person cockpit view space shooter with glowing neon HUD, smooth controls, enemy waves, and high score tracking.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹200<\/s> ₹20","g":"🔥 90% OFF | Game Source","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Cockpit%20Neon%20Space%20Shooter%20for%20%E2%82%B920%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"cockpit neon space shooter first-person cockpit view space shooter with glowing neon hud, smooth controls, enemy waves, and high score tracking. 🔥 90% off | game source ₹200 ₹20 game games gaming play sale discount pc computer windows desktop"},{"e":"🛸","t":"Neon Auto Pilot Cockpit Shooter","d":"Cockpit shooter with an auto pilot mode that flies and fires for you, plus neon visuals and manual control switch.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹300<\/s> ₹30","g":"🔥 90% OFF | Game Source","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Neon%20Auto%20Pilot%20Cockpit%20Shooter%20for%20%E2%82%B930%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"neon auto pilot cockpit shooter cockpit shooter with an auto pilot mode that flies and fires for you, plus neon visuals and manual control switch. 🔥 90% off | game source ₹300 ₹30 game games gaming play sale discount pc computer windows desktop"},{"e":"👾","t":"Neon UFO Space Shooter","d":"Fast-paced space shooter where you battle glowing neon UFOs, with power-ups, boss fights, and high score tracking.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹250<\/s> ₹25","g":"🔥 90% OFF | Game Source","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Neon%20UFO%20Space%20Shooter%20for%20%E2%82%B925%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"neon ufo space shooter fast-paced space shooter where you battle glowing neon ufos, with power-ups, boss fights, and high score tracking. 🔥 90% off | game source ₹250 ₹25 game games gaming play sale discount pc computer windows desktop"},{"e":"🛰️","t":"Neon UFO Auto Shooter Game","d":"Neon UFO shooter where your ship auto-aims and auto-fires at incoming UFOs, with manual override, power-ups, and high score tracking.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹300<\/s> ₹30","g":"🔥 90% OFF | Game Source","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Neon%20UFO%20Auto%20Shooter%20Game%20for%20%E2%82%B930%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"neon ufo auto shooter game neon ufo shooter where your ship auto-aims and auto-fires at incoming ufos, with manual override, power-ups, and high score tracking. 🔥 90% off | game source ₹300 ₹30 game games gaming play sale discount pc computer windows desktop"},{"e":"🎓","t":"AI Teacher Pro Max","d":"Upgraded AI school teacher with voice support, multi-language study help, coding assistance, and smarter step-by-step explanations.","p":"<s style=\"color:#64748b;font-size:1rem;font-weight:normal;text-shadow:none;\">₹200<\/s> ₹20","g":"🔥 90% OFF | Source Code","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20AI%20Teacher%20Pro%20Max%20for%20%E2%82%B920%20(90%25%20OFF)","b":"Buy on WhatsApp","s":["pc"],"k":"ai teacher pro max upgraded ai school teacher with voice support, multi-language study help, coding assistance, and smarter step-by-step explanations. 🔥 90% off | source code ₹200 ₹20 artificial intelligence sale discount pc computer windows desktop"},{"e":"🎁","t":"Neon UFO Combo Pack","d":"4-in-1 combo: Neon UFO Auto Player Game, Neon UFO Manual Player Game, Friday AI Developer Bot and Voice Assistant Desktop Bot, all in one pack.","p":"₹499","g":"🎁 Combo Offer | 4 Items","l":"https://wa.me/916268193004?text=I%20want%20to%20buy%20Neon%20UFO%20Combo%20Pack%20for%20%E2%82%B9499","b":"Buy on WhatsApp","s":["pc"],"k":"neon ufo combo pack 4-in-1 combo: neon ufo auto player game, neon ufo manual player game, friday ai developer bot and voice assistant desktop bot, all in one pack. 🎁 combo offer | 4 items ₹499 game games gaming play artificial intelligence offer offers combo pack bundle deal pc computer windows desktop"},{"e":"' + it.e + '","t":"' + it.t + '","d":"' + it.d + '","p":"' + it.p + '","g":"' + it.g + '","l":"' + it.l + '","b":"' + it.b + '","s":["pc","mobile"],"k":"' + it.t + ' ' + it.d + ' ' + it.g + ' ' + it.p + ' pc computer windows desktop mobile phone android"}];
+          var input = document.getElementById('siteSearch');
+          var clearBtn = document.getElementById('searchClear');
+          var info = document.getElementById('searchInfo');
+          var grid = document.getElementById('mainGrid');
+          var res = document.getElementById('searchResults');
+          var none = document.getElementById('noResults');
+          if (!input || !grid || !res) return;
+
+          function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+          function hit(text, tok) {
+            var re = tok.length <= 2
+              ? new RegExp('(^|[^a-z0-9])' + esc(tok) + '($|[^a-z0-9])')
+              : new RegExp('(^|[^a-z0-9])' + esc(tok));
+            return re.test(text);
+          }
+          function badge(s) {
+            var m = s.indexOf('mobile') > -1, p = s.indexOf('pc') > -1;
+            return (m ? '📱 Mobile Store' : '') + (m && p ? ' • ' : '') + (p ? '💻 PC Store' : '');
+          }
+          function search(q) {
+            var toks = q.split(' ');
+            var out = [];
+            DATA.forEach(function (it, i) {
+              var score = 0, title = it.t.toLowerCase();
+              for (var j = 0; j < toks.length; j++) {
+                if (!hit(it.k, toks[j])) return;
+                score += hit(title, toks[j]) ? 5 : 1;
+              }
+              out.push({ it: it, score: score, i: i });
+            });
+            out.sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+            return out.map(function (o) { return o.it; });
+          }
+          function card(it) {
+            return '<div class="card"><div class="card-img">' + it.e + '</div><div class="card-content"><div>' +
+              '<div class="store-badge">' + badge(it.s) + '</div>' +
+              '<div class="card-title">' + it.t + '</div><div class="card-desc">' + it.d + '</div></div><div>' +
+              '<div class="price-row"><span class="price">' + it.p + '</span><span class="tag">' + it.g + '</span></div>' +
+              '<a href="' + it.l + '" class="btn-buy whatsapp-buy-btn" target="_blank" rel="noopener">' + it.b + '</a>' +
+              '</div></div></div>';
+          }
+          function run() {
+            var q = input.value.toLowerCase().replace(/\s+/g, ' ').trim();
+            clearBtn.style.display = q ? 'block' : 'none';
+            if (!q) {
+              grid.style.display = ''; res.style.display = 'none'; none.style.display = 'none'; info.textContent = '';
+              return;
+            }
+            var list = search(q);
+            grid.style.display = 'none';
+            res.innerHTML = list.map(card).join('');
+            res.style.display = list.length ? '' : 'none';
+            none.style.display = list.length ? 'none' : 'block';
+            info.textContent = list.length
+              ? '🔍 ' + list.length + ' result' + (list.length > 1 ? 's' : '') + ' for "' + input.value.trim() + '" in Mobile & PC Store'
+              : '';
+          }
+          input.addEventListener('input', run);
+          input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+          clearBtn.addEventListener('click', function () { input.value = ''; run(); input.focus(); });
+          document.querySelectorAll('#searchChips button').forEach(function (b) {
+            b.addEventListener('click', function () { input.value = b.dataset.q; run(); });
+          });
+        })();
     </script>
 </body>
 </html>
